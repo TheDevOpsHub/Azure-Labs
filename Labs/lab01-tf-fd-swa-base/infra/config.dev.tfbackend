@@ -1,0 +1,5 @@
+resource_group_name  = "rg-tf-infrastructure"
+storage_account_name = "terraformiacazure"
+container_name       = "tfstate"
+key                  = "dev.tfstate"
+subscription_id      = "66aeee4f-bfd2-4241-a979-0165835fc346"

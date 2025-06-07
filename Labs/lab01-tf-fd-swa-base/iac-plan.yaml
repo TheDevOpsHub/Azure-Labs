@@ -1,0 +1,56 @@
+# The ADO pipeline for Terraform plan check
+trigger: none
+pr: none
+
+pool:
+  vmImage: 'ubuntu-latest'
+
+variables:
+  - group: azure-labs-variables
+  - name: env
+    value: dev
+
+steps:
+
+- script:
+    curl -O https://releases.hashicorp.com/terraform/1.12.1/terraform_1.12.1_linux_amd64.zip
+    &&
+    unzip -o terraform_1.12.1_linux_amd64.zip -d /usr/local/bin/
+  displayName: 'Install TF 1.12.1'  
+
+- task: AzureCLI@2
+  displayName: Export SC credentials to env vars
+  inputs:
+    azureSubscription: $(service_connection)
+    scriptType: bash
+    addSpnToEnvironment: true # this will add the required credentials to env vars
+    useGlobalConfig: true
+    visibleAzLogin: false    
+    scriptLocation: inlineScript
+    inlineScript: |
+      echo "##vso[task.setvariable variable=ARM_TENANT_ID;]$tenantId"
+      echo "##vso[task.setvariable variable=ARM_CLIENT_ID;]$servicePrincipalId"
+      echo "##vso[task.setvariable variable=ARM_CLIENT_SECRET;]$servicePrincipalKey"
+
+- script:
+    terraform init
+    -backend-config="config.$(env).tfbackend"
+    -backend-config="client_secret=$ARM_CLIENT_SECRET" 
+    -backend-config="tenant_id=$ARM_TENANT_ID"  
+  workingDirectory: "$(Build.SourcesDirectory)/Labs/lab01/infra"
+  displayName: 'Terraform init'
+
+- script:
+    terraform validate
+  workingDirectory: "$(Build.SourcesDirectory)/Labs/lab01/infra"
+  displayName: 'Terraform validate'
+
+- script:
+    terraform plan
+    -var-file=$(Build.SourcesDirectory)/Labs/lab01/infra/environments/$(env).tfvars 
+    -var="client_id=$ARM_CLIENT_ID"
+    -var="tenant_id=$ARM_TENANT_ID"
+    -var="client_secret=$ARM_CLIENT_SECRET"
+    -out="out.plan"    
+  workingDirectory: "$(Build.SourcesDirectory)/Labs/lab01/infra"
+  displayName: 'Terraform plan'
