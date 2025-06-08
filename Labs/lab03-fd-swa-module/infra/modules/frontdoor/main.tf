@@ -86,7 +86,9 @@ resource "azurerm_cdn_frontdoor_origin" "app_service_spa01_origin" {
   certificate_name_check_enabled = true
 }
 
-# ## Redirects
+################# Redirects setup #################
+## Docs: https://learn.microsoft.com/en-us/azure/frontdoor/front-door-url-redirect?pivots=front-door-standard-premium
+## Flow:  Origin Group -> Route -> Rule Set -> Rule
 resource "azurerm_cdn_frontdoor_origin_group" "demoredirect" {
   name                     = "demoredirect-originGroup"
   cdn_frontdoor_profile_id = azurerm_cdn_frontdoor_profile.profile_front_door.id
@@ -123,6 +125,34 @@ resource "azurerm_cdn_frontdoor_origin" "demoredirect" {
   weight             = 500
 }
 
+resource "azurerm_cdn_frontdoor_route" "default_route" {
+  name                          = local.demoapp_spa01_route_name
+  cdn_frontdoor_endpoint_id     = azurerm_cdn_frontdoor_endpoint.frontdoor_endpoint.id
+  cdn_frontdoor_origin_group_id = azurerm_cdn_frontdoor_origin_group.demoredirect.id
+  cdn_frontdoor_origin_ids      = [azurerm_cdn_frontdoor_origin.demoredirect.id]
+  cdn_frontdoor_origin_path     = "/"
+  supported_protocols           = ["Http", "Https"]
+  patterns_to_match = [
+    "/googledemo",
+    "/googledemo1",
+    "/googledemo2"
+  ]
+  forwarding_protocol             = "MatchRequest"
+  link_to_default_domain          = true
+  https_redirect_enabled          = true
+  cdn_frontdoor_custom_domain_ids = [azurerm_cdn_frontdoor_custom_domain.custom_domain.id]
+  # Associate the rule set to the route.
+  cdn_frontdoor_rule_set_ids = [azurerm_cdn_frontdoor_rule_set.demoredirect.id]
+  # lifecycle {
+  #   ignore_changes = [
+  #     cdn_frontdoor_custom_domain_ids,
+  #   ]
+  # }
+  # cache {
+  #   query_string_caching_behavior = "UseQueryString"
+  # }
+}
+
 resource "azurerm_cdn_frontdoor_rule_set" "demoredirect" {
   name                     = "demoredirectruleset"
   cdn_frontdoor_profile_id = azurerm_cdn_frontdoor_profile.profile_front_door.id
@@ -148,10 +178,11 @@ resource "azurerm_cdn_frontdoor_rule" "demoredirect" {
     # }
 
     url_redirect_action {
-      redirect_type        = "PermanentRedirect"
-      redirect_protocol    = "MatchRequest"
-      query_string         = "clientIp={client_ip}"
-      destination_path     = "/googledemo"
+      # redirect_type        = "PermanentRedirect"
+      redirect_type     = "Moved"
+      redirect_protocol = "MatchRequest"
+      # query_string         = "clientIp={client_ip}"
+      destination_path     = "/"
       destination_hostname = "google.com"
       destination_fragment = "UrlRedirect"
     }
@@ -168,6 +199,9 @@ resource "azurerm_cdn_frontdoor_rule" "demoredirect" {
 
 
 ## Routing
+################# Routing setup #################
+
+## SPA-01
 resource "azurerm_cdn_frontdoor_route" "spa01_route" {
   name                          = local.demoapp_spa01_route_name
   cdn_frontdoor_endpoint_id     = azurerm_cdn_frontdoor_endpoint.frontdoor_endpoint.id
@@ -193,7 +227,7 @@ resource "azurerm_cdn_frontdoor_route" "spa01_route" {
   # }
 }
 
-### APP-02
+### SPA-02
 resource "azurerm_cdn_frontdoor_origin_group" "spa02_origin_group" {
   name                     = local.demoapp_spa02_origin_group_name
   cdn_frontdoor_profile_id = azurerm_cdn_frontdoor_profile.profile_front_door.id
