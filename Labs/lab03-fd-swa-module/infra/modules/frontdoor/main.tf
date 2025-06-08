@@ -170,19 +170,9 @@ resource "azurerm_cdn_frontdoor_rule" "demoredirect" {
   behavior_on_match         = "Continue"
 
   actions {
-    # route_configuration_override_action {
-    #   cdn_frontdoor_origin_group_id = azurerm_cdn_frontdoor_origin_group.demoredirect.id
-    #   forwarding_protocol           = "HttpsOnly"
-    #   query_string_caching_behavior = "IncludeSpecifiedQueryStrings"
-    #   query_string_parameters       = ["foo", "clientIp={client_ip}"]
-    #   compression_enabled           = true
-    #   cache_behavior                = "OverrideIfOriginMissing"
-    #   cache_duration                = "365.23:59:59"
-    # }
-
     url_redirect_action {
-      # redirect_type        = "PermanentRedirect"
-      redirect_type     = "Moved"
+      # redirect_type        = "PermanentRedirect" # 308 code
+      redirect_type     = "Moved" # 301 code
       redirect_protocol = "MatchRequest"
       # query_string         = "clientIp={client_ip}"
       destination_path     = "/"

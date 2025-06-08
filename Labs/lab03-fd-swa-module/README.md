@@ -28,7 +28,12 @@ terraform apply
 
 ## Verify
 
-- TBD
+- Get Azure Front Door domain () from Azure Portal -> Front Door -> Overview
+- Visit `<fd_domain>/app1` to verify app1 is up and running propely
+- Visit `<fd_domain>/app2` to verify app2 is up and running propely
+- Visit `<fd_domain>/google` to verify Front Door redirect to google.com
+- Visit `<fd_domain>/google1` to verify Front Door also redirects to google.com
+- Visit `<fd_domain>/google2` to verify Front Door also redirects to google.com
 
 ## Reference:
 
@@ -41,4 +46,5 @@ terraform apply
 - AZ FD redirect: https://learn.microsoft.com/en-us/azure/frontdoor/front-door-url-redirect?pivots=front-door-standard-premium
 
 ## Troubleshooting
+
 - If your redirect did not work, check: Origin group > Routes > Rule Set
