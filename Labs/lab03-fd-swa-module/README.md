@@ -22,6 +22,19 @@ terraform plan
 terraform apply
 ```
 
+## Configure custom domain (optional)
+
+- Go to your DNS setting, configure the domain name: https://learn.microsoft.com/en-us/azure/frontdoor/front-door-custom-domain
+
+## Verify
+
+- TBD
+
 ## Reference:
 
 - https://learn.microsoft.com/en-us/azure/frontdoor/create-front-door-terraform
+- https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/cdn_frontdoor_route
+- https://learn.microsoft.com/en-us/azure/frontdoor/front-door-rules-engine?pivots=front-door-standard-premium
+- https://github.com/hashicorp/terraform-provider-azurerm/blob/main/examples/cdn/frontdoor/frontdoor-managed-ssl-certificate-with-multiple-custom-domains/main.tf
+- https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/cdn_frontdoor_rule
+- https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/cdn_frontdoor_rule#url_path_condition-1
