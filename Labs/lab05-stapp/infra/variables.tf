@@ -18,23 +18,13 @@ variable "sku_tier" {
   description = "SKU tier for the Static Web App"
   type        = string
   default     = "Free"
-  
+
   validation {
     condition     = contains(["Free", "Standard"], var.sku_tier)
     error_message = "SKU tier must be either 'Free' or 'Standard'."
   }
 }
 
-variable "sku_size" {
-  description = "SKU size for the Static Web App"
-  type        = string
-  default     = "Free"
-  
-  validation {
-    condition     = contains(["Free", "Standard"], var.sku_size)
-    error_message = "SKU size must be either 'Free' or 'Standard'."
-  }
-}
 
 variable "tags" {
   description = "Tags to apply to all resources"

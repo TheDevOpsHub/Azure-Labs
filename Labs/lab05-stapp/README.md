@@ -22,3 +22,7 @@ terraform apply -var-file="demo-infra.tfvars"
 
 - https://learn.microsoft.com/en-us/azure/static-web-apps/get-started-portal?tabs=vanilla-javascript&pivots=github
 - Static Web App documentation: https://learn.microsoft.com/en-us/azure/static-web-apps/
+- https://learn.microsoft.com/en-us/azure/static-web-apps/getting-started?tabs=vanilla-javascript
+- Sample source: https://github.com/staticwebdev
+  - ReactJS: https://learn.microsoft.com/en-us/azure/static-web-apps/getting-started?tabs=react
+
