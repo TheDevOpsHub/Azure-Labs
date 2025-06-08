@@ -14,6 +14,9 @@ locals {
   demoapp_spa02_route_name        = "demoapp-spa02-route"
   demoapp_spa02_route_patterns    = "/app2/*"
   demoapp_spa02_route_patterns_1  = "/app2"
+
+  # Redirects demo route
+  redirect_demo_route_name        = "demoredirect-google-route"
 }
 
 resource "azurerm_cdn_frontdoor_profile" "profile_front_door" {
@@ -126,7 +129,7 @@ resource "azurerm_cdn_frontdoor_origin" "demoredirect" {
 }
 
 resource "azurerm_cdn_frontdoor_route" "default_route" {
-  name                          = local.demoapp_spa01_route_name
+  name                          = local.redirect_demo_route_name
   cdn_frontdoor_endpoint_id     = azurerm_cdn_frontdoor_endpoint.frontdoor_endpoint.id
   cdn_frontdoor_origin_group_id = azurerm_cdn_frontdoor_origin_group.demoredirect.id
   cdn_frontdoor_origin_ids      = [azurerm_cdn_frontdoor_origin.demoredirect.id]
