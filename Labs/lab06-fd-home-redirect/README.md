@@ -2,6 +2,10 @@
 
 Terraform using the modular approach
 
+## Lab contains
+
+- Azure Front Door + Custom Domain + Redirect homepage to the current custom domain
+
 ## Prepare
 
 - AZ account
