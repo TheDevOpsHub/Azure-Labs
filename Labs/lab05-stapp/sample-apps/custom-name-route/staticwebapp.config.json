@@ -1,0 +1,12 @@
+{
+	"routes": [
+		{
+			"route": "/",
+			"rewrite": "/app1.html"
+		},
+		{
+			"route": "/app1",
+			"rewrite": "/app1.html"
+		}
+	]
+}
