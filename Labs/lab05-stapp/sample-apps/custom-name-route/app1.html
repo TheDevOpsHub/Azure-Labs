@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>App1 - Interactive Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>App1 Dashboard</h1>
+            <p>Welcome to your interactive web application</p>
+        </div>
+
+        <div class="time-section">
+            <div class="time-display" id="timeDisplay">--:--:--</div>
+            <div class="date-display" id="dateDisplay">Loading...</div>
+        </div>
+
+        <div class="features">
+            <div class="feature-card">
+                <span class="feature-icon">🚀</span>
+                <h3>Fast Performance</h3>
+                <p>Optimized for speed and efficiency with modern web technologies</p>
+            </div>
+            <div class="feature-card">
+                <span class="feature-icon">🎨</span>
+                <h3>Modern Design</h3>
+                <p>Clean, responsive design that works on all devices</p>
+            </div>
+            <div class="feature-card">
+                <span class="feature-icon">⚡</span>
+                <h3>Interactive</h3>
+                <p>Engaging user interface with smooth animations and transitions</p>
+            </div>
+        </div>
+
+        <div class="interactive-section">
+            <h2>Interactive Counter</h2>
+            <div class="counter-section">
+                <button class="btn secondary" onclick="decrementCounter()">-</button>
+                <div class="counter-display" id="counter">0</div>
+                <button class="btn" onclick="incrementCounter()">+</button>
+            </div>
+        </div>
+
+        <div class="status-section">
+            <div class="status-item">
+                <span class="status-icon">✅</span>
+                <div class="status-text">System Online</div>
+            </div>
+            <div class="status-item">
+                <span class="status-icon">🔒</span>
+                <div class="status-text">Secure Connection</div>
+            </div>
+            <div class="status-item">
+                <span class="status-icon">⚡</span>
+                <div class="status-text">High Performance</div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
