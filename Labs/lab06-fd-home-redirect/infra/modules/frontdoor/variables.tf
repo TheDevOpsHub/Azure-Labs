@@ -1,0 +1,49 @@
+variable "org" {
+  description = "org"
+  type        = string
+}
+
+variable "biz" {
+  description = "business"
+  type        = string
+}
+
+variable "domain" {
+  description = "domain"
+  type        = string
+}
+
+# variable "owner" {
+#   description = "owner"
+#   type        = string
+# }
+
+variable "app" {
+  description = "app"
+  type        = string
+}
+
+variable "resource_group_name" {
+  description = "Name of the Azure Resource Group"
+  type        = string
+}
+
+variable "env" {
+  description = "Environment tag for resources"
+  type        = string
+}
+
+variable "front_door_sku_name" {
+  description = "frontdoor pricing plan"
+  type        = string
+}
+variable "front_door_custom_domain" {
+  description = "frontdoor custom domain"
+  type        = string
+}
+
+variable "static_webapp01_default_hostname" {
+  description = "static webapp default host name"
+  type        = string
+}
+
