@@ -7,6 +7,10 @@
 		{
 			"route": "/app1",
 			"rewrite": "/app1.html"
+		},
+		{
+			"route": "/app2",
+			"rewrite": "/app2/index.html"
 		}
 	]
 }
