@@ -10,7 +10,7 @@
 		},
 		{
 			"route": "/app2",
-			"rewrite": "/app2/index.html"
+			"rewrite": "/app02/index.html"
 		}
 	]
 }
