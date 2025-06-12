@@ -10,5 +10,6 @@ To learn and practice Azure, Azure architecture
 | 4   | [Lab04](./Labs/lab04-fd-redirect/)      | Yes  | DONE   | IaC Terraform + Azure FD + Custom Domain + Redirect                |
 | 5   | [Lab05](./Labs/lab05-stapp/)            | Yes  | DONE   | IaC Terraform + Build your first static web app                    |
 | 6   | [Lab06](./Labs/lab06-fd-home-redirect/) | Yes  | DONE   | IaC Terraform + Azure FD + Redirect home + Static Web Apps         |
+| 7   | [Lab06](./Labs/lab07-fd-swa-cross-rg/)  | Yes  | DONE   | IaC Terraform + Azure FD + Static Web Apps + cross RG              |
 
 Note: The lab name follow the [Abbreviation recommendations for Azure resources](https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ready/azure-best-practices/resource-abbreviations)
