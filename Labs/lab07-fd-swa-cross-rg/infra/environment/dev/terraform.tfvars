@@ -5,7 +5,7 @@ resource_group_name_app2               = "rg-lab07-demoapp-app2-dev"
 
 location                            = "westus2"
 env                                 = "dev"
-app                                 = "demoapp"
+app                                 = "demoapplab07"
 org                                 = "com"
 biz                                 = "vn"
 domain                              = "it"
