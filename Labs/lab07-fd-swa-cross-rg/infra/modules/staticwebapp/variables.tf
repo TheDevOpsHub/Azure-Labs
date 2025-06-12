@@ -1,0 +1,39 @@
+variable "biz" {
+  description = "business"
+  type        = string
+}
+
+variable "domain" {
+  description = "domain"
+  type        = string
+}
+
+# variable "owner" {
+#   description = "owner"
+#   type        = string
+# }
+
+variable "app" {
+  description = "app"
+  type        = string
+}
+
+variable "resource_group_name" {
+  description = "Name of the Azure Resource Group"
+  type        = string
+}
+
+variable "location" {
+  description = "Azure Region"
+  type        = string
+}
+
+variable "env" {
+  description = "Environment tag for resources"
+  type        = string
+}
+
+variable "static_webapp_sku_tier" {
+  description = "Static pricing plan"
+  type        = string
+}
