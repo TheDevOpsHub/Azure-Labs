@@ -31,6 +31,7 @@ terraform apply -var-file="demo.tfvars"
 
 ## Verify
 
+- To get the test URL from Terraform, run: `terraform output test_url`
 - Visit BlobStorage URL: https://<StorageAccountName>.blob.core.windows.net/<BlobStorageName>/sample.txt
 - Visit FrontDoor URL: https://<AzureFrontDoorDomain>/<BlobStorageName>/sample.txt (We might wait a few minutes for FrontDoor to be ready after provisioning)
 
