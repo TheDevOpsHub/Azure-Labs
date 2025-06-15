@@ -1,7 +1,7 @@
 # storageaccount.tf
 # Create a storage account
 resource "azurerm_storage_account" "main" {
-  name                     = "demostorage${random_string.suffix.result}"
+  name                     = "tungdemostoragelab08"
   resource_group_name      = azurerm_resource_group.main.name
   location                 = azurerm_resource_group.main.location
   account_tier             = var.storage_account_tier

@@ -2,7 +2,7 @@
 # frontdoor.tf
 # Create Front Door profile
 resource "azurerm_cdn_frontdoor_profile" "main" {
-  name                = "demo-frontdoor-${random_string.suffix.result}"
+  name                = "demo-afd-lab07"
   resource_group_name = azurerm_resource_group.main.name
   sku_name            = var.frontdoor_sku
 
@@ -14,7 +14,7 @@ resource "azurerm_cdn_frontdoor_profile" "main" {
 
 # Create Front Door endpoint
 resource "azurerm_cdn_frontdoor_endpoint" "main" {
-  name                     = "demo-endpoint-${random_string.suffix.result}"
+  name                     = "demo-endpoint-lab07"
   cdn_frontdoor_profile_id = azurerm_cdn_frontdoor_profile.main.id
 
   tags = {
