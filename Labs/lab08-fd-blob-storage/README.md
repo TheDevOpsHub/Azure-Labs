@@ -1,0 +1,44 @@
+# FD labs CDN with Blob storage
+
+## Architect
+
+- 1 FD -> 1 Storage Account + Blob storage
+
+## Prepare
+
+- AZ account
+- AZ CLI (Login AZ CLI)
+- Terraform CLI
+
+## Deploy
+
+```bash
+cd Azure-Repos\Azure-Labs\Labs\lab08-fd-blob-storage\infra
+
+# Init
+terraform init
+
+# Plan deployment for specific environment
+terraform plan -var-file="demo.tfvars"
+
+# Apply deployment
+terraform apply -var-file="demo.tfvars"
+```
+
+## Configure custom domain (optional)
+
+- Go to your DNS setting, configure the domain name: https://learn.microsoft.com/en-us/azure/frontdoor/front-door-custom-domain
+
+## Verify
+
+TBD
+
+## Reference
+
+- https://learn.microsoft.com/en-us/azure/frontdoor/scenario-storage-blobs
+- https://learn.microsoft.com/en-us/azure/frontdoor/integrate-storage-account?source=recommendations
+- https://learn.microsoft.com/en-us/azure/frontdoor/standard-premium/how-to-enable-private-link-storage-account
+
+## Troubleshooting
+
+- TBD

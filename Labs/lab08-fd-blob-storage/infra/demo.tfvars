@@ -1,0 +1,7 @@
+resource_group_name      = "rg-lab08-demo-fd-blobstorage"
+location                 = "westus2"
+environment              = "Development"
+container_name           = "demofdblobstorage"
+storage_account_tier     = "Standard"
+storage_replication_type = "LRS"
+frontdoor_sku            = "Standard_AzureFrontDoor"
