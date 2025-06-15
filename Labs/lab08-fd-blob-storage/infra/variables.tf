@@ -40,3 +40,13 @@ variable "frontdoor_sku" {
   type        = string
   default     = "Standard_AzureFrontDoor"
 }
+variable "frontdoor_name" {
+  description = "Name of the Front Door"
+  type        = string
+  default     = "demo-afd-lab08"
+}
+variable "frontdoor_endpoint_name" {
+  description = "Name of the Front Door endpoint"
+  type        = string
+  default     = "demo-afd-endpoint-lab08"
+}
