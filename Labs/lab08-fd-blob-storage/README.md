@@ -38,6 +38,7 @@ TBD
 - https://learn.microsoft.com/en-us/azure/frontdoor/scenario-storage-blobs
 - https://learn.microsoft.com/en-us/azure/frontdoor/integrate-storage-account?source=recommendations
 - https://learn.microsoft.com/en-us/azure/frontdoor/standard-premium/how-to-enable-private-link-storage-account
+- Create an Azure storage account: https://learn.microsoft.com/en-us/azure/storage/common/storage-account-create?toc=%2Fazure%2Fstorage%2Fblobs%2Ftoc.json&bc=%2Fazure%2Fstorage%2Fblobs%2Fbreadcrumb%2Ftoc.json&tabs=terraform
 
 ## Troubleshooting
 
