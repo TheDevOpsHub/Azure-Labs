@@ -43,3 +43,4 @@ terraform.rc
 *.rar
 *.7z
 *.lock.hcl
+*.tfplan
