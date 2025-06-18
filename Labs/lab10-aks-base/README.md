@@ -1,8 +1,8 @@
-# Create a Linux VM
+# Bring up AKS cluster
 
 ## Architect
 
-- VNet + Linux VM
+- AKS/K8s
 
 ## Prepare
 
