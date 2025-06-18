@@ -10,10 +10,10 @@
 - AZ CLI (Login AZ CLI)
 - Terraform CLI
 
-## Deploy
+## Bring up infra with Terraform IaC
 
 ```bash
-cd Azure-Repos\Azure-Labs\Labs\lab09-linuxvm\infra
+cd Azure-Repos\Azure-Labs\Labs\lab10-aks-base\infra
 
 # Init
 terraform init -upgrade
@@ -25,16 +25,27 @@ terraform plan -out main.tfplan
 terraform apply main.tfplan
 ```
 
-## Verify
+## Connect to the AKS cluster
 
-- SSH to the new machine
+```
+echo "$(terraform output kube_config)" > ./azurek8saz
+cat ./azurek8s
+export KUBECONFIG=./azurek8s
+kubectl get nodes
+```
+
+## Deploy apps with sample manifests
+
+```
+kubectl apply -f https://raw.githubusercontent.com/Azure-Samples/aks-store-demo/refs/heads/main/aks-store-quickstart.yaml
+```
+
+## Verify
 
 ## Reference
 
-- https://learn.microsoft.com/en-us/azure/virtual-machines/linux/quick-create-terraform?tabs=azure-cli
+- https://learn.microsoft.com/en-us/azure/aks/learn/quick-kubernetes-deploy-terraform?pivots=development-environment-azure-cli
 
 ## Troubleshooting
 
-- Resolve errors for SKU not available:
-  - https://learn.microsoft.com/en-us/azure/azure-resource-manager/troubleshooting/error-sku-not-available?tabs=azure-cli
-  - Try to register the resource in the Resource Providers tab
+TBD
