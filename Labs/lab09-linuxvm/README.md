@@ -19,7 +19,7 @@ cd Azure-Repos\Azure-Labs\Labs\lab09-linuxvm\infra
 terraform init -upgrade
 
 # Plan
-terraform plan -out main.tfplan
+terraform plan -out main.tfplan -var-file="demo-lab09.tfvars"
 
 # Apply deployment
 terraform apply main.tfplan
@@ -28,6 +28,8 @@ terraform apply main.tfplan
 ## Verify
 
 - SSH to the new machine
+
+
 
 ## Reference
 

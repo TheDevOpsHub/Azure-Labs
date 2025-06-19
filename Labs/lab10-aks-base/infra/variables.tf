@@ -27,3 +27,9 @@ variable "username" {
   description = "The admin username for the new cluster."
   default     = "azureadmin"
 }
+
+variable "vm_node_size" {
+  type        = string
+  description = "The size of the virtual machine instances in the node pool."
+  default     = "Standard_D2_v3"
+}
