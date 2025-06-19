@@ -15,3 +15,9 @@ variable "username" {
   description = "The username for the local account that will be created on the new VM."
   default     = "azureadmin"
 }
+
+variable "vm_size" {
+  type        = string
+  description = "The size of the virtual machine."
+  default     = "Standard_D2_v3"
+}
