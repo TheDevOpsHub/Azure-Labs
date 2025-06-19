@@ -19,7 +19,7 @@ cd Azure-Repos\Azure-Labs\Labs\lab10-aks-base\infra
 terraform init -upgrade
 
 # Plan
-terraform plan -out main.tfplan
+terraform plan -out main.tfplan -var-file="demo-lab10.tfvars"
 
 # Apply deployment
 terraform apply main.tfplan
@@ -48,4 +48,7 @@ kubectl apply -f https://raw.githubusercontent.com/Azure-Samples/aks-store-demo/
 
 ## Troubleshooting
 
-TBD
+- If the VM size or VM image is not allowed in your region, subscription:
+  - Check qoutas: https://portal.azure.com/#view/Microsoft_Azure_Capacity/QuotaMenuBlade/~/myQuotas
+  - https://azure.microsoft.com/en-us/pricing/details/virtual-machines/series/?cdn=disable
+  - Check VM capacity: https://azure.microsoft.com/en-us/pricing/details/virtual-machines/windows/#ddv4-series
