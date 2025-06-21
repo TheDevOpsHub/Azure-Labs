@@ -4,21 +4,19 @@ resource "azurerm_user_assigned_identity" "webapp_identity" {
   location            = var.location
 }
 
-resource "azurerm_app_service_plan" "asp" {
-  name                = "asp-app-${var.base_name}"
+resource "azurerm_service_plan" "appserviceplan" {
+  name                = "webapp-asp-${var.base_name}"
   location            = var.location
   resource_group_name = var.resource_group_name
-  sku {
-    tier = "Standard"
-    size = "S1"
-  }
+  os_type             = "Linux"
+  sku_name            = "B1"
 }
 
 resource "azurerm_linux_web_app" "webapp" {
   name                = "app-${var.base_name}"
   location            = var.location
   resource_group_name = var.resource_group_name
-  service_plan_id     = azurerm_app_service_plan.asp.id
+  service_plan_id     = azurerm_service_plan.appserviceplan.id
 
   identity {
     type         = "UserAssigned"
@@ -35,44 +33,44 @@ resource "azurerm_linux_web_app" "webapp" {
   }
 }
 
-resource "azurerm_monitor_diagnostic_setting" "webapp_diag" {
-  name                       = "webapp-diagnostic"
-  target_resource_id         = azurerm_linux_web_app.webapp.id
-  log_analytics_workspace_id = var.log_workspace_id
+# resource "azurerm_monitor_diagnostic_setting" "webapp_diag" {
+#   name                       = "webapp-diagnostic"
+#   target_resource_id         = azurerm_linux_web_app.webapp.id
+#   log_analytics_workspace_id = var.log_workspace_id
 
-  logs {
-    category = "AppServiceHTTPLogs"
-    enabled  = true
-    retention_policy {
-      enabled = true
-      days    = 7
-    }
-  }
+#   logs {
+#     category = "AppServiceHTTPLogs"
+#     enabled  = true
+#     retention_policy {
+#       enabled = true
+#       days    = 7
+#     }
+#   }
 
-  logs {
-    category = "AppServiceConsoleLogs"
-    enabled  = true
-    retention_policy {
-      enabled = true
-      days    = 7
-    }
-  }
+#   logs {
+#     category = "AppServiceConsoleLogs"
+#     enabled  = true
+#     retention_policy {
+#       enabled = true
+#       days    = 7
+#     }
+#   }
 
-  logs {
-    category = "AppServiceAppLogs"
-    enabled  = true
-    retention_policy {
-      enabled = true
-      days    = 7
-    }
-  }
+#   logs {
+#     category = "AppServiceAppLogs"
+#     enabled  = true
+#     retention_policy {
+#       enabled = true
+#       days    = 7
+#     }
+#   }
 
-  metrics {
-    category = "AllMetrics"
-    enabled  = true
-    retention_policy {
-      enabled = true
-      days    = 7
-    }
-  }
-}
+#   metrics {
+#     category = "AllMetrics"
+#     enabled  = true
+#     retention_policy {
+#       enabled = true
+#       days    = 7
+#     }
+#   }
+# }

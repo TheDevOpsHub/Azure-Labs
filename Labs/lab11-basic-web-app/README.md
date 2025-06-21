@@ -19,7 +19,7 @@ TBD
 ## Deploy
 
 ```bash
-cd Azure-Repos\Azure-Labs\Labs\lab11-basic-web-app\infra
+cd Azure-Repos\Azure-Labs\Labs\lab11-basic-web-app\infra\evironment\demo
 
 # Init
 terraform init -upgrade
