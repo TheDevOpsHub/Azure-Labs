@@ -1,8 +1,9 @@
-# Create a Linux VM
+# Practice Azure App Service
 
-## Architect
+## Content
 
-- VNet + Linux VM
+- Azure App Service
+- Sample NodeJS application
 
 ## Prepare
 
