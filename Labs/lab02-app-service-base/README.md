@@ -32,4 +32,5 @@ terraform apply -var-file="demo-lab02.tfvars"
 
 ## Troubleshooting
 
-TBD
+- Operation cannot be completed without additional quota: Check and adjust quotas: https://portal.azure.com/#view/Microsoft_Azure_Capacity/QuotaMenuBlade/~/overview
+- Check Azure regions at: https://learn.microsoft.com/en-us/azure/reliability/regions-list
