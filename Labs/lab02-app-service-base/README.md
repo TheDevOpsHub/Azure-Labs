@@ -24,7 +24,9 @@ terraform apply -var-file="demo-lab02.tfvars"
 
 ## Verify
 
-- SSH to the new machine
+- Access the website via the `web_app_url` from Terraform output:
+
+  ![site-up](assets/site-up.png)
 
 ## Reference
 
