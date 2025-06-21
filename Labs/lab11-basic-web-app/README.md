@@ -12,6 +12,10 @@
 - AZ CLI (Login AZ CLI)
 - Terraform CLI
 
+## Folder structure
+
+TBD
+
 ## Deploy
 
 ```bash
