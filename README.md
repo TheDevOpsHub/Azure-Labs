@@ -5,7 +5,7 @@ To learn and practice Azure, Azure architecture
 | ID  | Labs                                    | IaC? | Status | Description                                        |
 | --- | --------------------------------------- | ---- | ------ | -------------------------------------------------- |
 | 1   | [Lab01](./Labs/lab01-fd-swa-base)       | Yes  | WIP    | Azure FD + Azure Static Web App                    |
-| 2   | [Lab02](./Labs/lab02-aks/)              | Yes  | TODO   | Practice K8s deployment on the AKS service         |
+| 2   | [Lab02](./Labs/lab02-app-service-base/) | Yes  | DONE   | Azure App Service                                  |
 | 3   | [Lab03](./Labs/lab03-fd-swa-module/)    | Yes  | DONE   | Azure FD + Azure Static Web App (Modular approach) |
 | 4   | [Lab04](./Labs/lab04-fd-redirect/)      | Yes  | DONE   | Azure FD + Custom Domain + Redirect                |
 | 5   | [Lab05](./Labs/lab05-stapp/)            | Yes  | DONE   | Build your first static web app                    |
