@@ -13,7 +13,7 @@ provider "azurerm" {
 }
 
 resource "azurerm_resource_group" "main" {
-  name     = "rg-${var.base_name}"
+  name     = "${var.rg_name}"
   location = var.location
 }
 

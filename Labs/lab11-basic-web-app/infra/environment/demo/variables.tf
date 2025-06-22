@@ -3,6 +3,10 @@ variable "base_name" {
   type        = string
 }
 
+variable "rg_name" {
+  description = "The base name for resource group"
+  type        = string
+}
 variable "location" {
   description = "Azure region"
   type        = string
