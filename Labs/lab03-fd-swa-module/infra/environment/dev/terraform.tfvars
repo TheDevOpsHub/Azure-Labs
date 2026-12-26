@@ -10,7 +10,8 @@ domain                              = "it"
 
 static_webapp_sku_tier              = "Free"
 front_door_sku_name                 = "Standard_AzureFrontDoor"
-front_door_custom_domain            = "app-demoapp-dev.thedevopshub.org"
+# Replace with a hostname in a domain you own
+front_door_custom_domain            = "app-demoapp-dev.example.com"
 
 # static app
 static_webapp01                        = "demoapp-spa01"
